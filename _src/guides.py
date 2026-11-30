@@ -71,3 +71,51 @@ GUIDES = [
        ("What is Riegel's formula?", "It is a race time prediction published by Peter Riegel in 1977: T2 = T1 × (D2 / D1)^1.06. The exponent 1.06 reflects how much a runner slows down as the distance increases."),
        ("Can I run a sub-4 marathon?", f"A 4:00:00 marathon roughly matches a {_fmt(14400/(42.195/5)**1.06)} 5K or a {_fmt(14400/(42.195/21.0975)**1.06)} half marathon by Riegel's formula, but you also need the endurance from several months of consistent training.")]),
 ]
+
+_Z = [("Easy",1.25,1.38),("Long run",1.22,1.32),("Tempo",1.06,1.09),("Interval",0.98,1.02),("Speed reps",0.93,0.97)]
+def _ztable(mult, unit):
+    head = "<tr><th>5K time</th>" + "".join(f"<th>{n} /{unit}</th>" for n,_,_ in _Z) + f"<th>Marathon pace /{unit}</th></tr>"
+    rows = ""
+    for t in range(18*60, 40*60+1, 60):
+        p = t/5*mult
+        rows += f"<tr><td><b>{_fmt(t)}</b></td>" + "".join(f"<td>{_fmt(p*a)}–{_fmt(p*b)}</td>" for _,a,b in _Z) + f"<td>{_fmt(_riegel(t,5,42.195)/42.195*mult)}</td></tr>"
+    return f'<div class="tbl"><table><thead>{head}</thead><tbody>{rows}</tbody></table></div>'
+
+GUIDES.append(dict(
+  slug="training-paces",
+  title="Training Pace Chart: Easy, Tempo & Interval Paces by 5K Time | PacePlanner",
+  desc="Training pace chart with easy, long run, tempo, interval and speed paces per km and per mile for every 5K time from 18 to 40 minutes.",
+  h1="Training pace chart: easy, tempo and interval paces by 5K time",
+  lead="Find the right pace for every type of run from one recent 5K result, per km and per mile.",
+  body=f"""<section class="card">
+<h2>How to use this chart</h2>
+<p>Find your most recent 5K time (a race or an all-out time trial from the last 6 to 8 weeks) and read across. Run most of your week at the <b>easy</b> pace, and keep the hard paces for one or two sessions a week. Have a 10K or half marathon result instead? Convert it with the <a href="../race-time-predictor/">race time predictor</a> first, or use the <a href="../../#zones">training pace calculator</a>.</p>
+</section>
+<section class="card">
+<h2>Training paces per kilometre</h2>
+{_ztable(1,"km")}
+</section>
+<section class="card">
+<h2>Training paces per mile</h2>
+{_ztable(MI,"mi")}
+</section>
+<section class="card">
+<h2>What each pace is for</h2>
+<ul>
+<li><b>Easy:</b> 70 to 80 percent of your weekly running. Conversational, builds aerobic base and lets you recover.</li>
+<li><b>Long run:</b> your weekly longest run, steady and controlled. Builds endurance for 10K and up.</li>
+<li><b>Tempo (threshold):</b> comfortably hard, roughly the pace you could race for an hour. Typical session: 20 to 30 minutes continuous, or 3 × 10 minutes with short jogs.</li>
+<li><b>Interval:</b> close to 5K race pace. Typical session: 5 × 1 km or 6 × 800 m with 2 to 3 minutes easy jogging between.</li>
+<li><b>Speed reps:</b> short and fast, 200 to 400 m with full recovery. Improves form and running economy.</li>
+</ul>
+<p>The most common mistake is running easy days too fast. If your easy pace feels slow, it is probably right.</p>
+</section>
+<section class="card cta">
+<h2>Get these paces in a week-by-week plan</h2>
+<p>The free PacePlanner generator builds a full plan from your race date and goal time, with the target pace for every run. The Etsy spreadsheet plans do the same in Excel or Google Sheets.</p>
+<a class="btn" href="../../plan/">Build my free plan</a><a class="btn alt" href="{ETSY_BUNDLE}" rel="noopener">Spreadsheet plans (5K to marathon)</a>
+</section>""",
+  faq=[("What pace should my easy runs be?", "About 25 to 38 percent slower per km than your current 5K race pace. For a 25:00 5K (5:00/km) that is roughly 6:15 to 6:54 per km."),
+       ("What is tempo pace for a 25 minute 5K?", f"About {_fmt(300*1.06)} to {_fmt(300*1.09)} per km, or {_fmt(300*1.06*MI)} to {_fmt(300*1.09*MI)} per mile."),
+       ("How often should I run at tempo or interval pace?", "One or two hard sessions a week is enough for most recreational runners. The rest of the week should be easy running."),
+       ("Should I train by pace or heart rate?", "Both work. Pace is simpler on flat routes; heart rate is better on hills, in heat, or when you are tired. Use the paces here as a guide and slow down if the effort feels harder than described.")]))
