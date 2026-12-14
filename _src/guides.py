@@ -119,3 +119,45 @@ GUIDES.append(dict(
        ("What is tempo pace for a 25 minute 5K?", f"About {_fmt(300*1.06)} to {_fmt(300*1.09)} per km, or {_fmt(300*1.06*MI)} to {_fmt(300*1.09*MI)} per mile."),
        ("How often should I run at tempo or interval pace?", "One or two hard sessions a week is enough for most recreational runners. The rest of the week should be easy running."),
        ("Should I train by pace or heart rate?", "Both work. Pace is simpler on flat routes; heart rate is better on hills, in heat, or when you are tired. Use the paces here as a guide and slow down if the effort feels harder than described.")]))
+
+GUIDES.append(dict(
+  slug="how-long-to-train",
+  title="How Long to Train for a 5K, 10K, Half or Marathon | PacePlanner",
+  desc="How many weeks you need to train for a 5K, 10K, half marathon or marathon, by starting fitness, with weekly mileage targets and a free plan generator.",
+  h1="How long does it take to train for a 5K, 10K, half marathon or marathon?",
+  lead="The short answer: 8 weeks for a 5K, 10 for a 10K, 12 for a half and 16 to 20 for a marathon. Here is how to adjust that for where you are starting from.",
+  body=f"""<section class="card">
+<h2>Training time by distance and starting point</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Distance</th><th>New to running</th><th>Running 2 to 3 times a week</th><th>Already racing</th><th>Peak long run</th></tr></thead>
+<tbody>
+<tr><td><b>5K</b></td><td>9 weeks (walk/run)</td><td>6 to 8 weeks</td><td>6 weeks</td><td>6 to 8 km</td></tr>
+<tr><td><b>10K</b></td><td>12 to 14 weeks</td><td>8 to 10 weeks</td><td>8 weeks</td><td>12 to 14 km</td></tr>
+<tr><td><b>Half marathon</b></td><td>16 to 20 weeks</td><td>12 weeks</td><td>10 weeks</td><td>16 to 19 km</td></tr>
+<tr><td><b>Marathon</b></td><td>at least 6 months, half first</td><td>18 to 20 weeks</td><td>16 weeks</td><td>30 to 34 km</td></tr>
+<tr><td><b>50K ultra</b></td><td>not recommended</td><td>20 to 24 weeks</td><td>16 to 20 weeks</td><td>35 to 42 km</td></tr>
+</tbody></table></div>
+<p>"New to running" means you cannot yet run 20 to 30 minutes without stopping. If that is you, start with a couch to 5K block before any longer plan.</p>
+</section>
+<section class="card">
+<h2>Why plans have the length they do</h2>
+<ul>
+<li><b>Base before speed.</b> Your heart and lungs adapt in weeks, but tendons and bones need months. Most injuries come from adding distance faster than about 10 percent a week.</li>
+<li><b>Build, peak, taper.</b> A plan builds mileage in blocks of 3 easier-harder weeks, peaks 3 weeks before race day, then tapers so you start fresh: 1 week for a 5K or 10K, 2 for a half, 2 to 3 for a marathon.</li>
+<li><b>Room for real life.</b> Good plans assume you will miss a few runs. A 16 week plan has slack that an 8 week crash plan does not.</li>
+</ul>
+</section>
+<section class="card">
+<h2>What if my race is sooner?</h2>
+<p>Shorten the build phase, never the taper. Cut the plan from the start, keep the last 3 to 4 weeks as written, and set a time goal one step more conservative than you hoped for. If you have less than half the recommended weeks, treat the race as a training run rather than a goal race.</p>
+<p>To see what finish time is realistic today, enter a recent result in the <a href="../race-time-predictor/">race time predictor</a>, and use the <a href="../training-paces/">training pace chart</a> for your easy and workout paces.</p>
+</section>
+<section class="card cta">
+<h2>Build a plan that fits your race date</h2>
+<p>The free PacePlanner generator counts back from your race date and builds a week-by-week plan with a pace for every run. Prefer a spreadsheet? The Etsy plans cover couch to 5K up to 50K in Excel and Google Sheets.</p>
+<a class="btn" href="../../plan/">Build my free plan</a><a class="btn alt" href="{ETSY_BUNDLE}" rel="noopener">Spreadsheet plans (5K to marathon)</a>
+</section>""",
+  faq=[("How many weeks do I need to train for a half marathon?", "About 12 weeks if you already run 2 to 3 times a week, and 16 to 20 weeks if you are starting from scratch."),
+       ("Can I train for a marathon in 12 weeks?", "Only if you already have a solid base, for example a recent half marathon and regular 40 km weeks. Otherwise 16 to 20 weeks is much safer."),
+       ("How long does it take to go from couch to 5K?", "Most beginners need about 9 weeks with three walk/run sessions a week."),
+       ("How long should my taper be?", "About 1 week for a 5K or 10K, 2 weeks for a half marathon and 2 to 3 weeks for a marathon.")]))
